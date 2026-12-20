@@ -1,0 +1,4 @@
+RODAP AUTO CENTER
+Extraia os arquivos e abra index.html em um navegador.
+Para publicar, envie todos os arquivos a uma hospedagem estática com HTTPS. Não há dependências nem banco de dados.
+Antes de publicar: confirme CNPJ, endereço, telefone/WhatsApp, horários, condições, escopo dos serviços, direitos do uso de marca e políticas jurídicas e de dados. As imagens são ilustrativas, geradas para esta proposta. O site não possui checkout nem rastreamento próprio.
