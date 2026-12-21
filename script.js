@@ -101,6 +101,15 @@ addEventListener('scroll', () => {
     if(!tick) { tick=true; requestAnimationFrame(() => { activeNav(); tick=false; }); }
 }, {passive:true});
 addEventListener('resize', activeNav);
+const header = $('#header');
+let lastY = scrollY;
+addEventListener('scroll', () => {
+    const y = Math.max(0, scrollY);
+    const keepOpen = menu.getAttribute('aria-expanded') === 'true' || !searchPanel.hidden;
+    if (keepOpen || y < 120 || Math.abs(y - lastY) < 6) { header.classList.remove('header-hidden'); }
+    else header.classList.toggle('header-hidden', y > lastY);
+    lastY = y;
+}, {passive:true});
 links.forEach(link => link.addEventListener('click',()=>setMenu(false)));
 activeNav();
 if ('IntersectionObserver' in window && !reduced.matches) {

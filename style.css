@@ -11,3 +11,17 @@
 .loading{position:relative}.loading:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#24272a 25%,#43484b 50%,#24272a 75%);background-size:220% 100%;animation:shimmer 1.3s linear infinite;pointer-events:none}.loading .heart{z-index:2}@keyframes shimmer{to{background-position:-220% 0}}.heart[aria-pressed=true] svg{animation:liquid-fill .45s ease both}@keyframes liquid-fill{0%{fill:transparent;transform:scale(.85)}55%{fill:#fa7373;transform:scale(1.12)}100%{fill:#c92327;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.loading:after{animation:none}}
 
 .brand-logo{width:62px;height:62px;aspect-ratio:1;object-fit:contain;flex-shrink:0;border-radius:6px;background:#050505}.footer-top .brand-logo{width:94px;height:94px}.brand small{line-height:1.15}@media(max-width:580px){.brand-logo{width:49px;height:49px}.footer-top .brand-logo{width:76px;height:76px}.brand strong{font-size:24px}.brand small{letter-spacing:.6px}}
+
+/* Melhorias: navbar que some no scroll, scrollbar, FAQ e footer */
+.header{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.header.header-hidden{transform:translateY(-100%)}
+html{scrollbar-width:thin;scrollbar-color:#c92327 #151719}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:#151719}
+::-webkit-scrollbar-thumb{background:#c92327;border-radius:6px;border:2px solid #151719}
+::-webkit-scrollbar-thumb:hover{background:#ab1c20}
+.faq details[open] p{animation:faq-in .3s cubic-bezier(.22,1,.36,1) both}
+@keyframes faq-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.faq summary{transition:color .2s}.faq summary:hover{color:#b91f25}
+footer{border-top:4px solid #c92327}
+@media (prefers-reduced-motion:reduce){.header,.faq details[open] p{transition:none;animation:none}}
