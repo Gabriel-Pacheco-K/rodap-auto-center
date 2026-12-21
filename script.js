@@ -215,6 +215,16 @@ form.addEventListener('submit',e=>{
         $('#send-whatsapp').focus({preventScroll:true});
     },reduced.matches?0:250);
 });
+// Em computador não há como discar: os links de telefone abrem o WhatsApp.
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    $$('a[href="tel:+554835220255"]').forEach(a => {
+        a.href = 'https://wa.me/554835220255';
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.setAttribute('aria-label', 'Falar com a Rodap no WhatsApp: (48) 3522-0255');
+    });
+    $$('.call-btn span:not([aria-hidden])').forEach(span => span.textContent = 'Chame no WhatsApp');
+}
 const banner=$('#cookie-banner');
 const key='rodap_privacy_notice';
 let preference=false;
